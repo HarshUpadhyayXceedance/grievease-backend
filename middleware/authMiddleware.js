@@ -16,17 +16,8 @@ const protect = async (req, res, next) => {
       // Get token from header (format: "Bearer TOKEN")
       token = req.headers.authorization.split(' ')[1];
 
-      // Check if token is blacklisted (with Redis cache)
-      const cacheKey = `blacklist:${token}`;
-      let isBlacklisted = await getCache(cacheKey);
-
-      if (isBlacklisted === null) {
-        // Not in cache, check database
-        isBlacklisted = await TokenBlacklist.isBlacklisted(token);
-        
-        // Cache the result for 1 hour
-        await setCache(cacheKey, isBlacklisted, 3600);
-      }
+      // Check if token is blacklisted
+      const isBlacklisted = await TokenBlacklist.isBlacklisted(token);
 
       if (isBlacklisted) {
         return res.status(401).json({ 
