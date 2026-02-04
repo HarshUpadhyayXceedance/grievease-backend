@@ -1,8 +1,6 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const TokenBlacklist = require('../models/TokenBlacklist');
-const { getCache, setCache } = require('../config/redis');
-
 /**
  * Protect routes - Verify JWT token with blacklist check
  */
